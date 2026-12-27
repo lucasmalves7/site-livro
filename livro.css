@@ -1,0 +1,514 @@
+@font-face {
+    font-family: Alegreya;
+    src: url(assets/livro/fontes/alegreya.woff2) format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: Alegreya;
+    src: url(assets/livro/fontes/alegreya-italico.woff2) format("woff2");
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Alegreya SC";
+    src: url(assets/livro/fontes/alegreya-sc.woff2) format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cinzel;
+    src: url(assets/livro/fontes/cinzel.woff2) format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --gold: #ebc17a;
+    --ivory: #f9ecd5;
+    --rule: #deb5744a;
+    --header: 84px;
+    --space: clamp(24px, 3vw, 44px);
+    --width: min(91%, 1180px);
+    --size: 22px;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #100d0c;
+    color: var(--ivory);
+    font-family: Cinzel, Georgia, serif;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, #0e0b09d9, #0c0908ec 27%, #100c0bcc 72%, #100907ad),
+        linear-gradient(#0e0a08 0%, transparent 32%, #100c09bb),
+        url(assets/livro/prologo.webp) center 34% / cover;
+}
+a { text-decoration: none; color: inherit; }
+button {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+}
+button:hover, a:hover { color: var(--gold); }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+::selection { color: #fff; background: #743e33; }
+.symbols, .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.skip {
+    position: fixed;
+    top: -100%;
+    left: 12px;
+    z-index: 5;
+    padding: 12px;
+    background: #140e0c;
+}
+.skip:focus { top: 10px; }
+.icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Cabeçalho e preferências de leitura */
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #100d0c;
+    box-shadow: 0 1px var(--rule), 0 6px 26px #0003;
+}
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--width);
+    height: var(--header);
+    margin: 0 auto;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+.brand svg {
+    width: 39px;
+    height: 49px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 9px #ed762744);
+}
+.brand small {
+    display: block;
+    text-align: center;
+    color: var(--gold);
+    margin-top: 1px;
+    font-size: .46em;
+    letter-spacing: .31em;
+}
+#menu {
+    display: flex;
+    height: 100%;
+    gap: clamp(22px, 3vw, 48px);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+#menu a { display: flex; align-items: center; position: relative; }
+#menu [aria-current] { color: var(--gold); }
+#menu [aria-current]::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    background: var(--gold);
+    height: 2px;
+}
+#menu [aria-current]::after, #sumario [aria-current]::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+#menu [aria-current]::after {
+    position: absolute;
+    left: calc(50% - 4px);
+    bottom: -3px;
+}
+.controls { display: flex; align-items: center; gap: 3px; }
+[data-font] { font-size: 18px; font-weight: 600; }
+[data-font="1"] { font-size: 22px; }
+#theme { margin-left: 22px; position: relative; color: var(--gold); }
+#theme::before {
+    content: "";
+    width: 1px;
+    height: 23px;
+    background: var(--rule);
+    position: absolute;
+    left: -13px;
+}
+#theme:hover { color: white; }
+.sun, .night .moon, .toc-toggle, .menu-toggle { display: none; }
+.night .sun { display: block; }
+
+/* Sumário */
+main {
+    width: var(--width);
+    margin: var(--space) auto 0;
+    display: grid;
+    grid-template-columns: minmax(230px, 24%) minmax(0, 1fr);
+    gap: clamp(30px, 4.5vw, 68px);
+    align-items: start;
+}
+#sumario {
+    --row-height: clamp(40px, (100dvh - var(--header) - var(--space) - 90px) / 14, 60px);
+    position: sticky;
+    top: calc(var(--header) + var(--space));
+    max-height: calc(100dvh - var(--header) - var(--space) - 16px);
+    display: flex;
+    flex-direction: column;
+}
+#toc-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    margin: 0 0 16px;
+    padding: 6px 0 18px 10px;
+    border-bottom: 1px solid var(--rule);
+}
+#toc-title .icon { width: 25px; height: 25px; }
+#sumario ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 8px 0 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #e2af654d transparent;
+}
+#sumario a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px 0 10px;
+    min-height: var(--row-height);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: .035em;
+}
+#sumario img {
+    width: min(42px, calc(var(--row-height) * .74));
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #c09b5f;
+    object-fit: cover;
+}
+#sumario a:hover { background: #f6c9800d; }
+#sumario [aria-current] {
+    color: var(--gold);
+    border-color: #cf984f80;
+    background: linear-gradient(110deg, #b26a283d, #e4ad5b0f);
+}
+#sumario [aria-current] img { border: 2px solid var(--gold); }
+#sumario [aria-current]::after {
+    margin-left: auto;
+    box-shadow: 0 0 9px #efaa5880;
+}
+
+/* Aberturas dos capítulos */
+article {
+    --paper: #f9efdf;
+    --ink: #2c201e;
+    color: var(--ink);
+}
+article section {
+    background: var(--paper);
+    box-shadow: 0 12px 52px #0009, 0 0 0 1px var(--rule);
+    overflow: clip;
+    border-radius: 4px;
+}
+article section + section { margin-top: var(--space); }
+.illustration {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    width: 100%;
+    align-items: end;
+    aspect-ratio: 3 / 1;
+    min-height: 205px;
+    background: #241410;
+}
+.illustration img, .illustration::before, .illustration::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.illustration img { object-fit: cover; object-position: 50% 38%; }
+#prologo .illustration img { object-position: center 21%; }
+#capitulo-ix .illustration img, #interludio .illustration img { object-position: center 6%; }
+#capitulo-x .illustration img, #capitulo-xii .illustration img { object-position: center 86%; }
+.illustration::before {
+    content: "";
+    z-index: 0;
+    background: linear-gradient(transparent 29%, #170b0636 47%, #120a07cb 86%, #100704eb);
+}
+.illustration::after {
+    content: "";
+    z-index: 0;
+    inset: 10px;
+    width: auto;
+    height: auto;
+    border: 1px solid #f4ce8d73;
+}
+.illustration h2 {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    margin: 0 0 .7em;
+    font-size: clamp(36px, 3.65vw, 51px);
+    line-height: 1.24;
+    font-weight: 600;
+    color: #ffdfa1;
+    text-shadow: 0 2px 8px #180904, 0 1px 2px #000;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+.illustration h2::before, .illustration h2::after {
+    content: "";
+    width: 14%;
+    height: .38em;
+    background: url(assets/livro/floreio.svg) right center / 100% 100% no-repeat;
+}
+.illustration h2::after { transform: scaleX(-1); }
+
+/* Miolo do livro */
+article, article section, .book-paragraph {
+    scroll-margin-top: calc(var(--header) + var(--space));
+}
+.prose {
+    container-type: inline-size;
+    background: url(assets/livro/pergaminho.webp) center top / 104% auto repeat-y;
+    padding: clamp(30px, 3.2vw, 48px) 10% clamp(52px, 7vw, 90px);
+    font-family: Alegreya, Georgia, serif;
+    font-size: var(--size);
+    line-height: 1.56;
+}
+.book-paragraph {
+    margin: 0 auto;
+    text-indent: 1.45em;
+    text-align: justify;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+    max-width: 33em;
+}
+.book-paragraph:first-child { text-indent: 0; }
+.opening {
+    color: var(--accent);
+    font: 700 1em "Alegreya SC", Georgia, serif;
+    letter-spacing: .025em;
+}
+/* Reserve espaço para a cauda do Q em “Quando”. */
+#capitulo-vi { --drop-size: 3.6em; --drop-space: .58em; }
+.book-paragraph:first-child:has(.opening)::first-letter {
+    float: left;
+    font: 600 var(--drop-size, 4.1em)/.93 Cinzel, Georgia, serif;
+    padding: .075em var(--drop-space, .1em) 0 0;
+    color: var(--accent);
+}
+@container (width < 13em) {
+    .book-paragraph:first-child:has(.opening)::first-letter {
+        float: none;
+        font: 700 1.5em/1 "Alegreya SC", Georgia, serif;
+        padding: 0;
+    }
+}
+.scene {
+    display: block;
+    width: min(100%, 24em);
+    height: auto;
+    margin: 1.35em auto;
+}
+.prose h3 {
+    text-align: center;
+    margin: 3em 0 0;
+    font: 600 1.25em Cinzel, Georgia, serif;
+    color: var(--accent);
+}
+.ornament { text-align: center; color: #a95827; margin: 1em auto; }
+.ornament + p {
+    max-width: 22em;
+    text-align: center;
+    text-indent: 0;
+    font-style: italic;
+    color: var(--accent);
+}
+.night article { --paper: #211c1a; --ink: #eee0ce; }
+.night .prose {
+    background-blend-mode: multiply;
+    background-color: #231f1d;
+    --accent: var(--gold);
+}
+.back-top {
+    display: block;
+    padding: 1.5em;
+    font-weight: 600;
+    text-align: center;
+    background: var(--paper);
+    border-top: 1px solid #95663552;
+}
+.back-top:hover { text-decoration: underline; color: inherit; }
+footer {
+    text-align: center;
+    padding: 44px 16px;
+    font-size: 14px;
+    color: #b39f87;
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+    :root { --space: 24px; --header: 72px; }
+    #toc-title { margin-bottom: 9px; padding-block: 0 10px; }
+    #sumario {
+        --row-height: max(39px, calc((100dvh - 164px) / 14));
+    }
+    #sumario a { font-size: 16px; }
+}
+
+@media (max-width: 1050px) {
+    :root { --width: 94%; --size: 21px; }
+    .prose { padding-inline: 8%; }
+}
+@media (max-width: 900px) {
+    :root { --header: 112px; --width: min(94%, 760px); --space: 20px; }
+    main { display: block; }
+    .bar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 62px 50px;
+    }
+    .brand { grid-column: 1 / -1; grid-row: 1; width: fit-content; font-size: 18px; gap: 8px; }
+    .brand svg { width: 30px; height: 38px; }
+    .menu-toggle { display: flex; grid-column: 2; grid-row: 1; justify-self: end; }
+    .toc-toggle {
+        display: flex;
+        gap: 10px;
+        color: var(--gold);
+        justify-self: start;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .045em;
+    }
+    .caret { width: 14px; }
+    [aria-expanded="true"] .caret { transform: rotate(180deg); }
+    .bar::before {
+        content: "";
+        position: absolute;
+        inset: 62px 0 auto;
+        height: 1px;
+        background: #deb57429;
+    }
+    #menu, #sumario {
+        display: none;
+        position: fixed;
+        inset: var(--header) 0 auto;
+        max-height: calc(100dvh - var(--header));
+        z-index: 2;
+        background: #170f0d;
+        padding: 12px max(4%, (100% - 760px) / 2);
+        box-shadow: 0 20px 40px #08040280;
+        border-bottom: 1px solid var(--rule);
+    }
+    #menu { height: auto; gap: 0; flex-direction: column; }
+    #menu a { min-height: 46px; }
+    #menu [aria-current]::before, #menu [aria-current]::after, #toc-title { display: none; }
+    #sumario.open, #menu.open { display: flex; }
+    #sumario ol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 0;
+        overscroll-behavior: contain;
+    }
+    #sumario a { font-size: 16px; min-height: 52px; }
+    .illustration h2 { font-size: clamp(28px, 6.2vw, 43px); }
+    .illustration { min-height: 180px; }
+}
+@media (max-width: 600px) {
+    :root { --size: 20px; --width: 100%; --space: 0px; }
+    .bar { width: 92%; }
+    .brand { font-size: 16px; }
+    .controls { gap: 0; }
+    #theme { margin-left: 10px; }
+    #theme::before { left: -5px; }
+    #sumario ol { grid-template-columns: 1fr; }
+    #sumario img { width: 36px; height: 36px; }
+    article section { border-radius: 0; }
+    .illustration { aspect-ratio: 2.1; min-height: 168px; }
+    .illustration::after { inset: 7px; }
+    #prologo .illustration img { object-position: center 18%; }
+    .prose { padding: 28px 7% 54px; line-height: 1.5; }
+    .book-paragraph { text-align: start; text-indent: 1.15em; }
+    .ornament + p { text-align: center; text-indent: 0; }
+    .illustration h2 { font-size: clamp(24px, 7.4vw, 36px); margin-bottom: .88em; }
+    .illustration h2::before, .illustration h2::after { width: 12%; }
+}
+@media (max-width: 360px) {
+    .bar { width: 95%; }
+    .brand { font-size: 14px; }
+    .brand svg { width: 25px; }
+    .toc-toggle { gap: 6px; font-size: 14px; }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+    :root { --header: 54px; }
+    .bar { display: flex; }
+    .bar::before { display: none; }
+    .menu-toggle { order: 1; }
+    .brand { font-size: 15px; }
+    .brand span { display: none; }
+    @media (min-width: 620px) {
+        .brand span { display: block; }
+    }
+}
+@media (max-width: 900px) and (scripting: none) {
+    .masthead { position: static; }
+    .controls, .toc-toggle, .menu-toggle { display: none; }
+    #sumario { display: flex; position: static; max-height: none; }
+    #menu { display: flex; position: static; flex-direction: row; justify-content: space-between; font-size: 12px; }
+    article, article section { scroll-margin-top: 0; }
+}

@@ -3,261 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#100d0c">
     <title>Livro | Em Nome do Fogo</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-   
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-   
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        fantasy: {
-                            darkest: '#050505',
-                            dark: '#120a07',
-                            red: '#7a0000',
-                            gold: '#cba135',
-                            muted: '#e5d9b5'
-                        }
-                    },
-                    fontFamily: {
-                        title: ['"Cinzel Decorative"', 'serif'],
-                        body: ['"Lora"', 'serif'],
-                    },
-                    backgroundImage: {
-                        'fire-gradient': 'radial-gradient(circle at center, #2a0505 0%, #050505 100%)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #050505;
-            color: #e5d9b5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-        /* Efeitos de texto */
-        .text-glow {
-            text-shadow: 0 0 10px rgba(203, 161, 53, 0.4), 0 0 20px rgba(122, 0, 0, 0.5);
-        }
-
-        /* Navegação */
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1px;
-            bottom: -4px;
-            left: 50%;
-            background-color: #7a0000;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 8px #7a0000;
-        }
-        .nav-link:hover::after, .nav-link.active::after {
-            width: 100%;
-            left: 0;
-        }
-        .nav-link.active {
-            color: #cba135;
-        }
-
-        /* Botões (mesmo estilo dos botões do carrossel de Mapas) */
-        .carousel-btn {
-            background: rgba(5, 5, 5, 0.7);
-            border: 1px solid #7a0000;
-            color: #cba135;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-        }
-        .carousel-btn:hover {
-            background: rgba(122, 0, 0, 0.4);
-            border-color: #cba135;
-            box-shadow: 0 0 15px rgba(122, 0, 0, 0.8), inset 0 0 10px rgba(203, 161, 53, 0.2);
-            color: #fff;
-        }
-
-        /* Partículas (Fagulhas) */
-        .ember {
-            position: fixed;
-            background-color: #ff6600;
-            border-radius: 50%;
-            opacity: 0;
-            pointer-events: none;
-            animation: float-up linear infinite;
-            z-index: 0;
-        }
-        @keyframes float-up {
-            0% { transform: translateY(100vh) scale(1); opacity: 1; box-shadow: 0 0 10px #ff6600, 0 0 20px #ff0000; }
-            100% { transform: translateY(-10vh) scale(0.2); opacity: 0; }
-        }
-
-        /* Vinheta */
-        .vignette {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(circle, transparent 50%, #000000 120%);
-            z-index: 1;
-        }
-
-        /* Área de leitura */
-        .book-scroll {
-            font-family: 'Lora', serif;
-            font-size: 18px;
-            color: #e5d9b5;
-            height: 72vh;
-            height: 72dvh;
-            min-height: 480px;
-            overflow-y: auto;
-            padding: 3rem clamp(1.25rem, 7vw, 5.5rem);
-            scrollbar-width: thin;
-            scrollbar-color: #7a0000 #0b0705;
-        }
-        .book-scroll::-webkit-scrollbar { width: 10px; }
-        .book-scroll::-webkit-scrollbar-track { background: #0b0705; }
-        .book-scroll::-webkit-scrollbar-thumb {
-            background: #7a0000;
-            border: 2px solid #0b0705;
-            border-radius: 6px;
-        }
-        .book-scroll::-webkit-scrollbar-thumb:hover { background: #cba135; }
-
-        .book-inner { max-width: 44rem; margin: 0 auto; }
-
-        /* Divisores decorativos no início e no fim do texto */
-        .book-inner::before,
-        .book-inner::after {
-            content: '';
-            display: block;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #7a0000, #cba135, #7a0000, transparent);
-            box-shadow: 0 0 10px rgba(122, 0, 0, 0.6);
-        }
-        .book-inner::before { margin-bottom: 2.5rem; }
-        .book-inner::after { margin-top: 2.5rem; }
-
-        .chapter-title {
-            font-family: 'Cinzel Decorative', serif;
-            font-weight: 700;
-            font-size: 1.9em;
-            line-height: 1.2;
-            letter-spacing: 0.12em;
-            text-align: center;
-            text-transform: uppercase;
-            color: #cba135;
-            margin: 2.2em 0 1em;
-            text-shadow: 0 0 10px rgba(203, 161, 53, 0.4), 0 0 20px rgba(122, 0, 0, 0.5);
-        }
-        .book-inner > .chapter-title:first-child { margin-top: 0.4em; }
-        h3.chapter-title {
-            font-size: 1.35em;
-            color: #ffffff;
-        }
-
-        .ornament {
-            text-align: center;
-            color: #7a0000;
-            font-size: 1.2em;
-            margin: 1em 0;
-            text-shadow: 0 0 10px rgba(122, 0, 0, 0.9);
-        }
-
-        .book-paragraph {
-            line-height: 1.85;
-            text-align: justify;
-            text-indent: 2em;
-            margin: 0.55em 0;
-        }
-        .book-paragraph.dialogue { text-indent: 0; }
-
-        @media (max-width: 640px) {
-            .book-scroll { padding-top: 2rem; padding-bottom: 2rem; }
-            .book-paragraph { text-align: left; }
-        }
-    </style>
+    <link rel="preload" href="assets/livro/fontes/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/livro/fontes/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="livro.css">
+    <script src="livro.js" defer></script>
 </head>
-
-<body class="font-body bg-fire-gradient selection:bg-fantasy-red selection:text-white">
-
-    <!-- Container de Fagulhas -->
-    <div id="particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
-    <div class="vignette"></div>
-
-    <header class="relative z-20 w-full border-b border-fantasy-red/30 bg-black/60 backdrop-blur-md shadow-[0_4px_30px_rgba(122,0,0,0.2)]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Marca / Logo -->
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-8 h-8 rounded-full border-2 border-fantasy-red flex items-center justify-center group-hover:border-fantasy-gold transition-colors duration-300 shadow-[0_0_10px_rgba(122,0,0,0.5)] group-hover:shadow-[0_0_15px_rgba(203,161,53,0.5)]">
-                        <span class="font-title text-fantasy-gold text-lg leading-none pt-1">₹</span>
-                    </div>
-                    <span class="font-title text-xl sm:text-2xl text-white tracking-widest uppercase group-hover:text-fantasy-gold transition-colors duration-300">
-                        Em Nome do Fogo
-                    </span>
-                </a>
-
-                <!-- Navegação Desktop -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="livro.html" class="nav-link active font-title uppercase tracking-widest text-sm text-fantasy-muted hover:text-white pt-1">Capítulos</a>
-                    <a href="mapas.html" onclick="alert('Indisponível no momento'); return false;" class="nav-link font-title uppercase tracking-widest text-sm text-fantasy-muted hover:text-white pt-1">Mapas</a>
-                    <a href="autor.html" onclick="alert('Indisponível no momento'); return false;" class="nav-link font-title uppercase tracking-widest text-sm text-fantasy-muted hover:text-white pt-1">Notas do Autor</a>
-                </nav>
-
-                <!-- Botão Menu Mobile -->
-                <button id="menu-btn" class="md:hidden text-fantasy-gold text-2xl hover:text-white transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
-                    ☰
+<body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="book" viewBox="0 0 24 24">
+            <path d="M12 5.5C9 3.5 6 3 2 4v15c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5V4c-4-1-7-.5-10 1.5Zm0 0v15"/>
+        </symbol>
+        <symbol id="flame" viewBox="0 0 40 50">
+            <path fill="currentColor" d="M17 1c11 6 15 14 12 23 3-2 5-6 5-9 9 15 2 29-12 33 11-6 12-15 11-19-2 4-5 6-8 7 4-10 1-18-2-21 0 11-11 13-11 23 0 3 2 7 6 10C3 44-2 29 7 16c-1 4 0 8 2 10C10 17 22 12 17 1Z"/>
+            <path fill="currentColor" d="M21 29c-1 6 7 10-1 18-8-7-2-14 1-18Z"/>
+        </symbol>
+    </svg>
+    <a class="skip" href="#leitura">Ir para a leitura</a>
+    <header class="masthead">
+        <div class="bar">
+            <a class="brand" href="index.html">
+                <svg aria-hidden="true"><use href="#flame"/></svg>
+                <span>Em Nome do Fogo<small>Sagrados e Profanos</small></span>
+            </a>
+            <button class="menu-toggle" aria-label="Menu principal" aria-expanded="false" aria-controls="menu">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav id="menu" aria-label="Principal">
+                <a href="livro.html" aria-current="page">Capítulos</a>
+                <a href="mapas.html" onclick="alert('Indisponível no momento'); return false;">Mapas</a>
+                <a href="autor.html" onclick="alert('Indisponível no momento'); return false;">Notas do Autor</a>
+            </nav>
+            <button class="toc-toggle" aria-controls="sumario" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="#book"/></svg>Sumário
+                <svg class="icon caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </button>
+            <div class="controls" role="group" aria-label="Ajustes de leitura">
+                <button data-font="-1" aria-label="Diminuir fonte" title="Diminuir fonte">A−</button>
+                <button data-font="1" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button>
+                <button id="theme" aria-label="Modo noturno" title="Modo noturno" aria-pressed="false">
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/>
+                        <path d="M17 2v6m-3-3h6m1 4v3m-1.5-1.5h3"/>
+                    </svg>
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5"/>
+                        <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M20 4l-2.4 2.4M6.4 17.6 4 20"/>
+                    </svg>
                 </button>
             </div>
         </div>
-
-        <!-- Navegação Mobile -->
-        <nav id="mobile-nav" class="hidden md:hidden border-t border-fantasy-red/30 bg-black/80 px-4 py-2 flex-col">
-            <a href="livro.html" class="font-title uppercase tracking-widest text-sm py-3 border-b border-fantasy-red/20 text-fantasy-gold hover:text-white transition-colors">Capítulos</a>
-            <a href="mapas.html" onclick="alert('Indisponível no momento'); return false;" class="font-title uppercase tracking-widest text-sm py-3 border-b border-fantasy-red/20 text-fantasy-muted hover:text-white transition-colors">Mapas</a>
-            <a href="autor.html" onclick="alert('Indisponível no momento'); return false;" class="font-title uppercase tracking-widest text-sm py-3 text-fantasy-muted hover:text-white transition-colors">Notas do Autor</a>
-        </nav>
     </header>
 
-    <main class="relative z-10 flex-grow flex flex-col items-center py-12 px-4 sm:px-6 w-full max-w-7xl mx-auto">
+    <main>
+        <nav id="sumario" aria-labelledby="toc-title">
+            <h2 id="toc-title"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Sumário</h2>
+            <ol>
+                <li><a href="#prologo"><img src="assets/livro/miniaturas/prologo.webp" width="44" height="44" alt="">Prólogo</a></li>
+                <li><a href="#capitulo-i"><img src="assets/livro/miniaturas/capitulo-i.webp" width="44" height="44" alt="">Capítulo I</a></li>
+                <li><a href="#capitulo-ii"><img src="assets/livro/miniaturas/capitulo-ii.webp" width="44" height="44" alt="">Capítulo II</a></li>
+                <li><a href="#capitulo-iii"><img src="assets/livro/miniaturas/capitulo-iii.webp" width="44" height="44" alt="">Capítulo III</a></li>
+                <li><a href="#capitulo-iv"><img src="assets/livro/miniaturas/capitulo-iv.webp" width="44" height="44" alt="">Capítulo IV</a></li>
+                <li><a href="#capitulo-v"><img src="assets/livro/miniaturas/capitulo-v.webp" width="44" height="44" alt="">Capítulo V</a></li>
+                <li><a href="#capitulo-vi"><img src="assets/livro/miniaturas/capitulo-vi.webp" width="44" height="44" alt="">Capítulo VI</a></li>
+                <li><a href="#capitulo-vii"><img src="assets/livro/miniaturas/capitulo-vii.webp" width="44" height="44" alt="">Capítulo VII</a></li>
+                <li><a href="#capitulo-viii"><img src="assets/livro/miniaturas/capitulo-viii.webp" width="44" height="44" alt="">Capítulo VIII</a></li>
+                <li><a href="#capitulo-ix"><img src="assets/livro/miniaturas/capitulo-ix.webp" width="44" height="44" alt="">Capítulo IX</a></li>
+                <li><a href="#capitulo-x"><img src="assets/livro/miniaturas/capitulo-x.webp" width="44" height="44" alt="">Capítulo X</a></li>
+                <li><a href="#capitulo-xi"><img src="assets/livro/miniaturas/capitulo-xi.webp" width="44" height="44" alt="">Capítulo XI</a></li>
+                <li><a href="#capitulo-xii"><img src="assets/livro/miniaturas/capitulo-xii.webp" width="44" height="44" alt="">Capítulo XII</a></li>
+                <li><a href="#interludio"><img src="assets/livro/miniaturas/interludio.webp" width="44" height="44" alt="">Interlúdio</a></li>
+            </ol>
+        </nav>
 
-        <!-- Títulos da Página -->
-        <div class="text-center mb-8 w-full">
-            <h1 class="font-title text-4xl sm:text-5xl text-white uppercase tracking-[0.2em] mb-3 text-glow">
-                Capítulos
-            </h1>
-            <br>
-            <p class="font-title text-fantasy-red text-xs sm:text-sm tracking-widest uppercase opacity-90">
-                Use a rolagem interna para avançar na leitura
-            </p>
-        </div>
-
-        <!-- Ferramentas de Leitura -->
-        <div class="w-full max-w-4xl flex justify-end gap-2 mb-3">
-            <button class="carousel-btn font-title px-4 py-2 rounded-sm text-sm cursor-pointer" data-font="-1" aria-label="Diminuir fonte">A−</button>
-            <button class="carousel-btn font-title px-4 py-2 rounded-sm text-sm cursor-pointer" data-font="1" aria-label="Aumentar fonte">A+</button>
-        </div>
-
-        <!-- Moldura do Livro -->
-        <article class="relative w-full max-w-4xl bg-black/50 border border-fantasy-red/40 rounded-sm shadow-[0_0_40px_rgba(0,0,0,0.8)] backdrop-blur-sm overflow-hidden">
-            <div class="book-scroll" id="bookScroll">
-                <div class="book-inner">
-<h2 class="chapter-title">Prólogo</h2>
-<p class="book-paragraph">A criança dentro dela parecia pressentir o medo da mãe, como se o pavor lhe atravessasse o ventre e se manifestasse em espasmos.</p>
+        <article id="leitura">
+            <h1 class="visually-hidden">Em Nome do Fogo — Sagrados e Profanos</h1>
+            <section id="prologo" aria-labelledby="titulo-prologo" style="--accent: #5a2a7a">
+                <div class="illustration">
+                    <img src="assets/livro/prologo.webp" fetchpriority="high" alt="">
+                    <h2 id="titulo-prologo">Prólogo</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">A criança dentro</span> dela parecia pressentir o medo da mãe, como se o pavor lhe atravessasse o ventre e se manifestasse em espasmos.</p>
 <p class="book-paragraph">Tanesha observava, silenciosa, as pontadas que agitavam a barriga de Cirane e, por um instante, sentiu uma pena tão genuína que lhe fez apertar o pincel nas mãos. Ela nunca verá o rosto dessa criança, pensou. E a criança jamais verá a luz do dia…</p>
 <p class="book-paragraph">Enquanto o remorso lhe arranhava o peito, um suspiro de alívio escapou-lhe dos lábios. Aquela agonia que emanava de Cirane — densa, quase palpável — poderia ter sido sua, se Jainur, seu marido, tivesse decidido de outro modo.</p>
 <p class="book-paragraph">Agora, Tanesha se via a serviço do ritual. Seus dedos, hábeis e trêmulos, deslizavam pelos contornos arredondados do ventre, reproduzindo com tintas multicoloridas as sikras, símbolos sagrados que dariam forma ao sacrifício.</p>
@@ -312,6 +141,7 @@
 <p class="book-paragraph">Não demorou para Tanesha ficar sozinha naquele lugar. Por ali havia a cabana, a floresta e a pirâmide não tão distante na direção sul. Solitária, Tanesha encarou, agora sem o véu de brumas, a pirâmide milenar. O medo ainda a cercava mesmo com o nevoeiro tendo se dissipado, porém algo em sua mente a impelia para seguir rumo ao templo. Culpa, talvez, ou remorso.</p>
 <p class="book-paragraph">Se viu caminhando rumo à grande escadaria novamente. Subiu novamente os degraus, e quanto mais alto chegava, mais o mundo se abria diante de si. O horizonte estava tingido de ouro e sangue, agora sem a barreira de névoa. Era um entardecer lindo, afinal, e poderia encontrar paz ali não fosse pelos acontecimentos daquele dia terrível.</p>
 <p class="book-paragraph">As duas luas, Ilaua e Ulnara, dividiam o céu. Uma pálida e a outra azulada, em fase minguante. Ilaua dominaria o céu noturno assim que a noite viesse por completo, enquanto Ulnara estava prestes a completar o seu ciclo e só voltaria a aparecer no fim das quatro estações.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/luas.webp" alt="Duas luas no céu estrelado.">
 <p class="book-paragraph">Até aquele momento, contudo, era o entardecer alaranjado que prevalecia, deixando a visão acima das copas das árvores espetacular. A luz do sol tocava a grande escadaria, iluminando o caminho até muito acima da floresta. Pássaros haviam saído de seus ninhos e passaram a cantar. A floresta ao redor da pirâmide parecia voltar ao normal agora que o nevoeiro havia sumido. Grandes montes eram vistos no horizonte selvagem. Ela contemplava aquele cenário buscando alguma paz, mas a paz não tocava seu coração.</p>
 <p class="book-paragraph">Foi então que ela ouviu…</p>
 <p class="book-paragraph">Um choro.</p>
@@ -325,11 +155,19 @@
 <p class="book-paragraph">Na testa da criança havia um símbolo de redemoinho — uma marca em carne viva, reluzindo à luz do entardecer.</p>
 <p class="book-paragraph">O menino chorava, pois não estava acostumado com o mundo, e o som ecoava acima das copas das árvores misturando-se ao vento. O menino parecia avisar para toda floresta abaixo sobre o seu nascimento.</p>
 <p class="book-paragraph">Tanesha compreendeu então que algo inédito havia acontecido. Alguém havia sido deixado pelos Ocultos.</p>
-<h3 class="chapter-title">Filhos da Terra</h3>
-<div class="ornament">◆</div>
+<h3>Filhos da Terra</h3>
+<div class="ornament" aria-hidden="true">◆</div>
 <p class="book-paragraph">Um nome não é apenas um som que o vento carrega; é a âncora que prende o espírito à terra, moldada pelo sangue da primeira conquista.</p>
-<h2 class="chapter-title">I</h2>
-<p class="book-paragraph">Os dias vermelhos haviam passado, e chegara o momento de ela crescer de fato. A menina temia crescer, pois temia as incumbências que o crescimento exigia. Tinha amigos que já haviam cruzado aquele limiar, é claro. Os homens cresciam desafiando a natureza com suas lanças e sua coragem; as mulheres, porém, cresciam abraçando a natureza, a história e o compromisso de servir.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-i" aria-labelledby="titulo-capitulo-i" style="--accent: #3f7030">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-i.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-i">Capítulo I</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Os dias vermelhos</span> haviam passado, e chegara o momento de ela crescer de fato. A menina temia crescer, pois temia as incumbências que o crescimento exigia. Tinha amigos que já haviam cruzado aquele limiar, é claro. Os homens cresciam desafiando a natureza com suas lanças e sua coragem; as mulheres, porém, cresciam abraçando a natureza, a história e o compromisso de servir.</p>
 <p class="book-paragraph">Servir…</p>
 <p class="book-paragraph">Ela via a mãe servir. Via também as amigas da mãe servindo. Todas aceitavam aquela condição, pois, em Kandrak, era sabido que às mulheres cabia servir.</p>
 <p class="book-paragraph">Exceto às nairas. Elas serviam somente aos espíritos e à Mãe Verde.</p>
@@ -370,6 +208,7 @@
 <p class="book-paragraph">Os vigias, contudo, eram a verdadeira proteção de Kandrak. A mando do kacik, permaneciam sempre a postos junto às entradas, atentos aos perigos que poderiam emergir da floresta. Rakaro, o irmão mais velho da menina, gostava de assumir aquela função quando não estava caçando. Muitos confiavam nele como um dos grandes protetores da aldeia. O rapaz havia completado apenas dezesseis verões e, ainda assim, já era estimado pelo povo.</p>
 <p class="book-paragraph">As malocas se distinguiam das cabanas por serem construções maiores, erguidas com madeira, palha, pedra e argila. Em seu interior, as pessoas se reuniam para discutir assuntos coletivos, transmitir ensinamentos ou realizar cerimônias, sobretudo nas malocas destinadas às nairas e aos nairús.</p>
 <p class="book-paragraph">A morada do kacik era a maior construção de Kandrak. Feita de pedra e considerada tão antiga quanto a própria floresta, a pirâmide erguia-se acima de todas as outras edificações. Somada à altura da colina, sua imponência permitia que fosse avistada mesmo a grande distância. Pedras manchadas pelo tempo compunham seus largos degraus, e plantas rasteiras cresciam nas frestas, como se a floresta tentasse lentamente reclamá-la para si.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/piramide.webp" alt="Pirâmide de pedra coberta de vegetação.">
 <p class="book-paragraph">As cabanas, por sua vez, eram menores, mas muitas possuíam cavidades abertas no solo arenoso, ampliando o espaço disponível para seus habitantes. Algumas dessas escavações serviam para armazenar alimentos e objetos; outras formavam compartimentos inteiros sob a terra. A menina sabia ainda que certas cabanas escondiam túneis subterrâneos capazes de levar a outros pontos — talvez até mesmo para fora da aldeia.</p>
 <p class="book-paragraph">Em Kandrak, as coisas pareciam permanecer sempre iguais. Os homens proviam, e as mulheres mantinham. Os homens partiam para caçar, e as mulheres ficavam para zelar.</p>
 <p class="book-paragraph">Pensando nisso, a menina lançou o olhar para além das muretas. A oeste, acima das copas das árvores, montanhas muito distantes desenhavam contornos azulados contra o céu. Ao norte, o Rio Unûru seguia largo e imponente ao pé da colina, sua superfície refletindo a claridade da manhã. Para além dele, podia distinguir vagamente as terras onde se encontrava a lendária Selva Tremente, embora, daquela distância, não passassem de uma faixa escura e quase imperceptível no horizonte.</p>
@@ -445,8 +284,16 @@
 <p class="book-paragraph">Seus olhos procuraram a fogueira, que parecia ser a única coisa ainda normal diante dela. As chamas vermelhas e douradas se retorciam, consumindo a lenha com estalos secos.</p>
 <p class="book-paragraph">O fogo é disforme por natureza, ainda conseguiu pensar.</p>
 <p class="book-paragraph">Então, de algum lugar entre as chamas, alguém pareceu chamá-la.</p>
-<h2 class="chapter-title">II</h2>
-<p class="book-paragraph">Sempre que ia aos Derramamentos, ele se deslumbrava com a visão das torrentes de água límpida que caíam sem cessar das terras elevadas. Ele e os outros sem nome costumavam descer pelas formações rochosas irregulares, em uma espécie de escalada invertida, até alcançarem a região mais baixa. Ali, um riacho proveniente do Rio Unûru despencava em uma cachoeira e depois seguia serpenteando pela Floresta Parda, desaparecendo entre raízes grossas, pedras cobertas de musgo e árvores que se inclinavam sobre as margens.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-ii" aria-labelledby="titulo-capitulo-ii" style="--accent: #0d6a66">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-ii.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-ii">Capítulo II</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Sempre que ia</span> aos Derramamentos, ele se deslumbrava com a visão das torrentes de água límpida que caíam sem cessar das terras elevadas. Ele e os outros sem nome costumavam descer pelas formações rochosas irregulares, em uma espécie de escalada invertida, até alcançarem a região mais baixa. Ali, um riacho proveniente do Rio Unûru despencava em uma cachoeira e depois seguia serpenteando pela Floresta Parda, desaparecendo entre raízes grossas, pedras cobertas de musgo e árvores que se inclinavam sobre as margens.</p>
 <p class="book-paragraph">A cachoeira podia ser perigosa durante as épocas de chuva. Nessas ocasiões, as torrentes se tornavam densas e poderosas, e o rugido da água era ouvido de longe, sobrepondo-se até mesmo aos sons da mata. Naquele dia, contudo, tudo estava calmo. As Brumas do Exílio haviam cessado, e seu desaparecimento deixara os habitantes de Kandrak mais tranquilos.</p>
 <p class="book-paragraph">As crianças percebiam o alívio dos adultos depois da dispersão da névoa densa e, por isso, sentiam-se confiantes para brincar na queda-d’água, um lugar onde os kandrakianos costumavam se banhar. Do alto das cataratas, era possível ver os peixes saltando em direção ao abismo para, logo depois, serem engolidos pela espuma branca. Alguns desapareciam sob a força da correnteza; outros ressurgiam mais abaixo, agitando as caudas contra a água.</p>
 <p class="book-paragraph">O caminho até o leito inferior do riacho era perigoso para quem nunca havia escalado. As pedras úmidas, desgastadas por incontáveis estações, formavam saliências estreitas e passagens traiçoeiras. Felizmente, as crianças de Kandrak aprendiam desde muito cedo a caçar, pescar, escalar e se balançar entre as árvores como os macacos.</p>
@@ -546,6 +393,7 @@
 <p class="book-paragraph">Acima do riacho, folhas arrancadas pelo vento desciam em trajetórias irregulares. Algumas tocavam a água e eram levadas pela correnteza; outras permaneciam girando no ar. Era uma visão bonita: a névoa erguida pela cachoeira ao longe, as folhas de diferentes formas e tamanhos e a luz de Tainú atravessando as copas para dar cor e vida a tudo.</p>
 <p class="book-paragraph">Em qualquer outro momento, Cicatriz poderia ter encontrado paz naquela paisagem, que lhe era revelada em breves lampejos cada vez que emergia para respirar. A necessidade de vencer, contudo, corrompia qualquer tranquilidade. A angústia se sobrepôs a tudo quando viu que alguém já alcançara a árvore.</p>
 <p class="book-paragraph">A Árvore Partida se erguia no meio do riacho, obrigando as águas a se dividirem ao redor de seu tronco grosso e acinzentado. A madeira se alongava alguns braços acima da superfície antes de se partir em duas, projetando para o céu vários galhos retorcidos e desfolhados.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/arvore.webp" alt="Árvore de galhos nus no meio do rio.">
 <p class="book-paragraph">Cicatriz continuou nadando o mais rápido possível, mesmo sabendo que havia perdido. Não queria encarar o vencedor, que provavelmente já aguardava os demais com ar de triunfo.</p>
 <p class="book-paragraph">Quando enfim alcançou a árvore, agarrou-se ao tronco áspero e permitiu que o corpo relaxasse. O peito subia e descia depressa, e os braços pareciam pesados. Perto dele estavam dois meninos que haviam chegado antes: Braço-Forte e Perna de Bambu.</p>
 <p class="book-paragraph">Cicatriz observou os dois, receoso de perguntar quem vencera. Depois de alguns instantes, porém, descobriu por conta própria. Perna de Bambu cantarolava satisfeito, enquanto o bom humor de Braço-Forte parecia ter sido sugado de seu rosto.</p>
@@ -578,8 +426,16 @@
 <p class="book-paragraph dialogue">— O que você fez?! — exclamou Dentuço, chocado.</p>
 <p class="book-paragraph">Cicatriz também estava em choque.</p>
 <p class="book-paragraph">Toda a sua raiva desapareceu. Em seu lugar, a culpa se apoderou dele enquanto os gritos de Braço-Forte inundavam seus ouvidos.</p>
-<h2 class="chapter-title">III</h2>
-<p class="book-paragraph">As visões proporcionadas pela saruama divergiam de pessoa para pessoa. Algumas iniciadas contemplavam lembranças distantes; outras ouviam os antepassados ou enxergavam fragmentos do caminho que ainda percorreriam. Havia também aquelas que despertavam sem se lembrar de nada e dependiam das nairas para interpretar os sinais deixados pelo fogo, pela fumaça ou pela água.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-iii" aria-labelledby="titulo-capitulo-iii" style="--accent: #a02818">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-iii.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-iii">Capítulo III</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">As visões proporcionadas</span> pela saruama divergiam de pessoa para pessoa. Algumas iniciadas contemplavam lembranças distantes; outras ouviam os antepassados ou enxergavam fragmentos do caminho que ainda percorreriam. Havia também aquelas que despertavam sem se lembrar de nada e dependiam das nairas para interpretar os sinais deixados pelo fogo, pela fumaça ou pela água.</p>
 <p class="book-paragraph">Era por isso que somente as nairas permaneciam dentro da maloca durante a primeira parte da cerimônia. Cabia a elas proteger o espírito da iniciada enquanto este se afastava do corpo e procurar, nas palavras murmuradas durante o transe, indícios do nome que lhe seria concedido.</p>
 <p class="book-paragraph">As mulheres comuns de Kandrak também participavam da iniciação, embora não conduzissem os ritos sagrados. Antes da ingestão da saruama, eram elas que banhavam a jovem, desembaraçavam seus cabelos e pintavam em sua pele as sikras destinadas a marcar o fim da infância. A mãe levava a filha até a Maloca das Nairas; as parentes e outras mulheres da aldeia depositavam diante da entrada pequenos presentes — flores, sementes, tiras de tecido, vasilhas de barro ou alimentos preparados para a celebração.</p>
 <p class="book-paragraph">Enquanto o ritual do fogo acontecia, elas aguardavam do lado de fora. Ali, trançavam o cordão que a iniciada usaria depois de receber o nome e entoavam cânticos baixos para orientá-la de volta ao próprio corpo. Quando as nairas concluíam a leitura das visões, essas mulheres formavam uma pequena procissão até o Rio Unûru. Eram elas que conduziam a recém-nomeada à água, lavavam de sua pele as pinturas da infância e a recebiam novamente na margem, já reconhecida como mulher de Kandrak.</p>
@@ -627,6 +483,7 @@
 <p class="book-paragraph">A floresta não estava mais lá.</p>
 <p class="book-paragraph">Agora era noite, e ela se encontrava no meio de um rio. Águas escuras a cercavam por todos os lados, refletindo o brilho pálido de Ilaua. Estava sobre uma jangada pequena, feita de toras amarradas com cipós, que se deixava conduzir pela vontade do vento e pela correnteza. Não havia sinal de terra em nenhuma direção.</p>
 <p class="book-paragraph">Outra jangada se aproximava. Sobre ela, alguém remava com movimentos lentos e tranquilos.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/jangada.webp" alt="Uma jangada à luz da lua.">
 <p class="book-paragraph">A menina não tinha escolha senão esperar. Sua embarcação não possuía remos, e as águas pareciam profundas demais para que tentasse nadar. Quando enfim conseguiu distinguir aquele que se aproximava, perguntou:</p>
 <p class="book-paragraph dialogue">— Quem é você?</p>
 <p class="book-paragraph">Era um menino de pele incrivelmente branca, com sikras carmesins espalhadas por todo o corpo. Uma tira de couro lhe cobria a testa, semelhante à que o meio-irmão Cicatriz costumava usar. Seus cabelos eram lisos, escorridos e vermelhos. As íris possuíam a mesma cor, cintilando sob a luz da lua, enquanto os lábios eram tão escuros que pareciam tingidos com carvão.</p>
@@ -698,8 +555,16 @@
 <p class="book-paragraph">Aquilo era um padrão entre as nairas?</p>
 <p class="book-paragraph dialogue">— Sou Jacira — declarou, por fim. — Encontrei-me com Anhankâna.</p>
 <p class="book-paragraph">A Velha Espinhosa sorriu enquanto Jacira começava a lhe contar o que havia acontecido.</p>
-<h2 class="chapter-title">IV</h2>
-<p class="book-paragraph">Cicatriz estava com medo de voltar para a aldeia. Suas pernas tremiam, e a mente parecia tão enevoada quanto o mundo sob a luz da lua azul.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-iv" aria-labelledby="titulo-capitulo-iv" style="--accent: #6e4424">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-iv.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-iv">Capítulo IV</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Cicatriz estava com</span> medo de voltar para a aldeia. Suas pernas tremiam, e a mente parecia tão enevoada quanto o mundo sob a luz da lua azul.</p>
 <p class="book-paragraph">As outras crianças já haviam partido para ajudar a levar Braço-Forte de volta a Kandrak. Cicatriz também oferecera ajuda, mas o menino ferido a recusara em meio a xingamentos entrecortados por gemidos de dor.</p>
 <p class="book-paragraph">Agora, sozinho, ele escutava os sons da mata.</p>
 <p class="book-paragraph">Pássaros cantavam entre as copas. Insetos produziam ruídos incessantes sob as folhas, sapos coaxavam perto das margens e macacos gritavam em pontos distantes da floresta. Em qualquer outro momento, aqueles sons poderiam acalmar uma mente inquieta. Não a dele. Não naquele instante, quando sequer sabia como retornaria à aldeia e enfrentaria o povo de Kandrak.</p>
@@ -799,6 +664,7 @@
 <p class="book-paragraph">Naquele momento, porém, a cadeira parecia adormecida. O sol talvez estivesse oculto por alguma nuvem ou ocupasse um ponto do céu que não permitia aos raios atravessarem a abertura correta.</p>
 <p class="book-paragraph">Mesmo sem o brilho do assento, o Kacik Jainur Pele de Onça permanecia sentado sobre a Cadeira de Pedra Viva.</p>
 <p class="book-paragraph">Ele empunhava a tradicional kuakatã, a Lança dos Kaciks, criada por Ianurã Filho do Sol, o maior herói de Kandrak e talvez de toda a Floresta Parda. Segundo as histórias, Ianurã derrubara sozinho Teranak, o pai de todos os Devoradores.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/cocar.webp" alt="Cocar de penas coloridas.">
 <p class="book-paragraph">kuakatã era diferente de qualquer outra lança. Acreditava-se que havia poder em seu interior e que aquele que a portasse jamais seria derrotado em batalha. Sikras cobriam toda a extensão da arma, cujo corpo era feito de osso de Devorador. A ponta, contudo, fora moldada com um metal negro e misterioso, que não refletia a luz das tochas.</p>
 <p class="book-paragraph">Sentado sobre a Cadeira de Pedra Viva e segurando kuakatã, Jainur parecia ainda mais intimidador.</p>
 <p class="book-paragraph">Fios brancos já se espalhavam pelos cabelos sob o Cocar do Kacik. Rugas marcavam-lhe o rosto e revelavam a idade avançada, mas seu corpo continuava forte. Inúmeras cicatrizes cobriam-lhe a pele, testemunhos dos confrontos aos quais sobrevivera.</p>
@@ -903,8 +769,16 @@
 <p class="book-paragraph dialogue">— Pode ser uma aberração para ele, mas, para mim, você é um abençoado, irmão — disse Rakaro.</p>
 <p class="book-paragraph">Cicatriz sorriu.</p>
 <p class="book-paragraph">Recordou-se da pedra avançando em sua direção. Instantes antes de atingi-lo, ela fizera uma curva sutil e impossível no ar, desviando-se do alvo para cair longe dele e retornar ao mesmo chão de onde fora retirada.</p>
-<h2 class="chapter-title">V</h2>
-<p class="book-paragraph">Jacira não se lembrava de ter visto a Velha Espinhosa sorrir alguma vez. Agora, porém, encarava a anciã e encontrava em seu rosto um sorriso largo.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-v" aria-labelledby="titulo-capitulo-v" style="--accent: #12507e">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-v.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-v">Capítulo V</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Jacira não se</span> lembrava de ter visto a Velha Espinhosa sorrir alguma vez. Agora, porém, encarava a anciã e encontrava em seu rosto um sorriso largo.</p>
 <p class="book-paragraph">O coração da menina continuava disparado, batendo com tanta força que parecia prestes a escapar pela boca. Suas pernas ainda tremiam, e ela precisava se concentrar para manter o equilíbrio em meio aos restos fumegantes da maloca.</p>
 <p class="book-paragraph">Contou a Ineida tudo o que vira durante o transe. Falou sobre a voz de Tanesha no fogo, sobre a floresta e os homens estrangeiros, sobre o Rio das Almas e, por fim, sobre Anhankâna e a promessa de jamais matar um animal.</p>
 <p class="book-paragraph">Naidi e Orete também a ouviam com atenção. As três nairas estavam cobertas de fuligem e cheiravam a fumaça. Algumas partes de suas vestes haviam sido queimadas, e a pele de seus rostos permanecia riscada por manchas negras. Atrás delas, vigas carbonizadas ainda estalavam, enquanto fios de fumaça escapavam dos objetos destruídos.</p>
@@ -1078,6 +952,7 @@
 <p class="book-paragraph">Ela olhou para cima.</p>
 <p class="book-paragraph">Um pássaro voava sobre ela. As asas batiam tão depressa que pareciam formar um círculo luminoso ao redor do pequeno corpo. O bico era longo e dourado. As penas irradiavam uma luz rubra e alaranjada, como se cada uma guardasse no interior uma centelha incapaz de se apagar.</p>
 <p class="book-paragraph">Um beija-flor de fogo.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/beija-flor.webp" alt="Beija-flor de fogo.">
 <p class="book-paragraph">Jacira sorriu.</p>
 <p class="book-paragraph">Meu nahual.</p>
 <p class="book-paragraph">Ela caminhou em direção à margem. Tanesha correu ao seu encontro e entrou na água até os tornozelos, molhando a parte inferior das vestes.</p>
@@ -1091,8 +966,16 @@
 <p class="book-paragraph">Jacira sorriu.</p>
 <p class="book-paragraph">Havia sangrado, recebido um nome e encontrado seu nahual. Agora era reconhecida como uma mulher feita.</p>
 <p class="book-paragraph">Sentiu o abraço forte de Tanesha e se permitiu descansar contra o corpo da mãe. Não era apenas aquele abraço que a acolhia. O beija-flor de fogo continuava ao seu redor, carregado de luz, acompanhando cada movimento como se soubesse que, a partir daquele instante, os dois jamais estariam verdadeiramente separados.</p>
-<h2 class="chapter-title">VI</h2>
-<p class="book-paragraph">Quando deixou o grande salão da Pirâmide dos Ancestrais, Cicatriz ainda sentia nas pernas o tremor provocado pelo medo. A pedra lançada por Saeskar não o atingira, mas ele continuava ouvindo o silvo do projétil e enxergando a curva impossível que fizera no ar.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-vi" aria-labelledby="titulo-capitulo-vi" style="--accent: #5a2468">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-vi.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-vi">Capítulo VI</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Quando deixou o</span> grande salão da Pirâmide dos Ancestrais, Cicatriz ainda sentia nas pernas o tremor provocado pelo medo. A pedra lançada por Saeskar não o atingira, mas ele continuava ouvindo o silvo do projétil e enxergando a curva impossível que fizera no ar.</p>
 <p class="book-paragraph">Rakaro o acompanhara até a saída sem permitir que ninguém se aproximasse. Do lado de fora, o dia ainda iluminava Kandrak, embora nuvens começassem a ocultar partes do céu. Os habitantes observavam os irmãos de longe e logo desviavam o olhar, como se temessem que a mesma força que desviara a pedra também pudesse se voltar contra eles.</p>
 <p class="book-paragraph">Cicatriz passara o restante daquele dia sob os cuidados de Tanesha. Dormira pouco durante a noite e despertara várias vezes acreditando ouvir Saeskar afiando uma faca do lado de fora da cabana. Na manhã seguinte, Rakaro não se afastara dele. O irmão cumpria a promessa de protegê-lo de qualquer vingança enquanto aguardavam o início da cerimônia que antecederia sua primeira caçada.</p>
 <p class="book-paragraph">Quando Tainú começou a descer e o crepúsculo se espalhou sobre a Colina do Vento, chegou enfim o momento pelo qual Cicatriz esperara durante tantos verões.</p>
@@ -1105,6 +988,7 @@
 <p class="book-paragraph">O menino nada dizia. Apenas ouvia as palavras incompreensíveis e aguardava, ansioso, o fim da preparação.</p>
 <p class="book-paragraph">Do lado de fora, contrastando com a voz rouca do nairú, uma ave-fantasma emitiu seu chamado no meio do crepúsculo.</p>
 <p class="book-paragraph">O som veio de algum lugar além dos muros da aldeia. Era melancólico, longo e ao mesmo tempo sinistro. A ave em tinha tal nome, pois era muito difícil de se encontrar na floresta, mesmo com seu som ecoando pela mata.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/ave-fantasma.webp" alt="Ave de cauda longa pousada em um tronco.">
 <p class="book-paragraph">Jabari interrompeu os movimentos.</p>
 <p class="book-paragraph">Seus dedos permaneceram imóveis sobre as costas de Cicatriz enquanto o chamado tornava a ecoar.</p>
 <p class="book-paragraph dialogue">— Um mau presságio — disse o velho, finalmente pronunciando palavras que o menino podia compreender. — Um som que anuncia desgraça.</p>
@@ -1275,8 +1159,16 @@
 <p class="book-paragraph">O olhar do pai para o filho mais novo era tão frio quanto o de Jabari.</p>
 <p class="book-paragraph">Atrás dele, a Passagem da Fera se tornou cada vez menor. À frente, as nuvens escondiam parte de Ilaua, e o canto da ave-fantasma voltou a atravessar a noite.</p>
 <p class="book-paragraph">Cicatriz seguiu sozinho, de coração partido, até ser engolido pelas trevas da Floresta Parda.</p>
-<h2 class="chapter-title">VII</h2>
-<p class="book-paragraph">“A floresta gosta de plantar ilusões na mente dos homens”, Rakaro lhe dissera dias antes. “Mantenha a atenção e aprenda a distinguir o que é real daquilo que o medo deseja lhe mostrar.”</p>
+                </div>
+            </section>
+
+            <section id="capitulo-vii" aria-labelledby="titulo-capitulo-vii" style="--accent: #1a3f80">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-vii.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-vii">Capítulo VII</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">“A floresta gosta</span> de plantar ilusões na mente dos homens”, Rakaro lhe dissera dias antes. “Mantenha a atenção e aprenda a distinguir o que é real daquilo que o medo deseja lhe mostrar.”</p>
 <p class="book-paragraph">Cicatriz se agarrava àquelas palavras enquanto avançava pela Floresta Parda.</p>
 <p class="book-paragraph">Desde que deixara a Passagem da Fera, acreditara ver incontáveis coisas escondidas na mata. Vultos passavam entre os troncos. Sombras pareciam segui-lo, desaparecendo sempre que ele se virava. Folhas largas assumiam formas de rostos, e raízes retorcidas se transformavam em membros de criaturas disformes.</p>
 <p class="book-paragraph">Seu coração batia com tanta força que ele podia ouvi-lo.</p>
@@ -1320,6 +1212,7 @@
 <p class="book-paragraph">A chama vinha de uma tocha fincada na terra batida. A haste pendia diagonalmente para a direita, como se tivesse sido cravada às pressas. O fogo azulado não soltava fumaça e parecia incapaz de iluminar mais do que alguns passos ao redor.</p>
 <p class="book-paragraph">Cicatriz a contemplou, fascinado.</p>
 <p class="book-paragraph">Fogo azul.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/fogo-azul.webp" alt="Uma tocha de chama azul.">
 <p class="book-paragraph">Então se recordou de uma história contada por Eruvar Asa Branca:</p>
 <p class="book-paragraph">“Ulnara, a lua maior, traz a névoa. A névoa traz os Ocultos. E os Ocultos carregam tochas cuja luz é azul.”</p>
 <p class="book-paragraph">O menino arregalou os olhos.</p>
@@ -1387,6 +1280,7 @@
 <p class="book-paragraph">O animal caminhava como um kacik entre as feras.</p>
 <p class="book-paragraph">Era um dos grandes arautos daquela floresta, uma criatura tão poderosa que poucos caçadores ousariam persegui-la.</p>
 <p class="book-paragraph">Um jaguar ancestral.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/jaguar.webp" alt="Olhos dourados de um jaguar negro.">
 <p class="book-paragraph">O animal fitou Cicatriz como se avaliasse uma presa. O menino se sentiu menor do que nunca. Sua faca parecia inútil. O arco e as flechas também. A fera era grande o suficiente para fazer até a velha parecer pequena.</p>
 <p class="book-paragraph">Sua pelagem negra se confundia com a noite. Cicatrizes claras atravessavam-lhe o focinho e uma das patas dianteiras. Os olhos eram vivos como Tainú. As presas, visíveis sob os lábios retraídos, poderiam atravessar o corpo de uma criança com facilidade.</p>
 <p class="book-paragraph">O jaguar parou atrás da anciã e aguardou, obediente.</p>
@@ -1624,11 +1518,20 @@
 <p class="book-paragraph">O segundo.</p>
 <p class="book-paragraph">O aviso de Jabari retornou à sua mente tarde demais.</p>
 <p class="book-paragraph">Preso ao dorso do Garra-Veloz, o menino que partira para provar seu valor agora era levado para longe de Kandrak, cada vez mais depressa, em direção ao coração desconhecido da tempestade.</p>
-<h2 class="chapter-title">VIII</h2>
-<p class="book-paragraph">Depois de acompanhar Cicatriz até a Passagem da Fera, Jacira retornou à cabana ao lado de Tanesha. Tentara esconder a inquietação durante o caminho, mas a imagem do irmão desaparecendo entre as árvores continuava presa à sua mente.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-viii" aria-labelledby="titulo-capitulo-viii" style="--accent: #5a2a5a">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-viii.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-viii">Capítulo VIII</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Depois de acompanhar</span> Cicatriz até a Passagem da Fera, Jacira retornou à cabana ao lado de Tanesha. Tentara esconder a inquietação durante o caminho, mas a imagem do irmão desaparecendo entre as árvores continuava presa à sua mente.</p>
 <p class="book-paragraph">A cerimônia dele apenas começava. A dela, embora concluída, ainda reverberava em seu corpo.</p>
 <p class="book-paragraph">Jacira se enrolou na rede e fechou os olhos, mas o sono não veio. A agitação continuava a percorrê-la mesmo depois de tudo ter terminado. Era como se sua carne ainda guardasse a vibração do sinae e o formigamento provocado pela saruama. Cada momento dos rituais retornava com uma nitidez desconcertante.</p>
 <p class="book-paragraph">O interior da cabana estava quase completamente escuro. Uma pequena lamparina queimava em um nicho da parede, lançando luz sobre cestos de fibras, vasilhas de barro e peles dobradas. Do lado de fora, os sons noturnos de Kandrak chegavam abafados: passos sobre a terra, conversas distantes e o estalar das fogueiras.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/lamparina.webp" alt="Uma lamparina acesa.">
 <p class="book-paragraph">Jacira pensava no que vira sob os efeitos da saruama.</p>
 <p class="book-paragraph">Teria tudo aquilo acontecido de verdade?</p>
 <p class="book-paragraph">Estivera diante do próprio Anhankâna, o grande protetor dos animais. Encontrara-o no mundo dos espíritos, sobre o temido Rio das Almas — uma experiência que até nairas e nairús anciãos passavam a vida desejando alcançar.</p>
@@ -1822,11 +1725,20 @@
 <p class="book-paragraph">Do lado de fora, um trovão distante atravessou Kandrak.</p>
 <p class="book-paragraph">Jacira olhou na direção da entrada.</p>
 <p class="book-paragraph">Em algum lugar sob aquela tempestade, Cicatriz estava longe de todos aqueles que poderiam protegê-lo.</p>
-<h2 class="chapter-title">IX</h2>
-<p class="book-paragraph">Ele tremia de medo e frio. Não percebeu quando o dia se tornou noite, pois a chuva e a névoa não haviam cessado em momento algum, escurecendo a tarde e tornando ainda mais densa a escuridão que a sucedeu. Continuava preso sobre o dorso do Garra-Veloz, com o cipó de arakuna cravado na pele a cada solavanco e a água escorrendo por seu rosto até que já não soubesse distinguir a chuva das próprias lágrimas.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-ix" aria-labelledby="titulo-capitulo-ix" style="--accent: #3c6020">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-ix.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-ix">Capítulo IX</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Ele tremia de</span> medo e frio. Não percebeu quando o dia se tornou noite, pois a chuva e a névoa não haviam cessado em momento algum, escurecendo a tarde e tornando ainda mais densa a escuridão que a sucedeu. Continuava preso sobre o dorso do Garra-Veloz, com o cipó de arakuna cravado na pele a cada solavanco e a água escorrendo por seu rosto até que já não soubesse distinguir a chuva das próprias lágrimas.</p>
 <p class="book-paragraph">O reptauro corria sobre duas patas, com o corpo inclinado para a frente e a cauda longa e rígida estendida atrás dele, como o contrapeso de uma jangada. Tinha o focinho avantajado e a boca repleta de dentes afiados, que se abriam de tempos em tempos para soltar uivos semelhantes aos dos guarás-de-sangue. Diferentemente dos lobos, porém, o som que a criatura emitia era mais grave e mais carregado, e transmitia uma ferocidade que eriçava os pelos do menino.</p>
 <p class="book-paragraph">O homem montado sobre ele não era menos assustador. Magro a ponto de os ossos das costelas se marcarem sob a pintura branca, tinha os braços longos demais para o corpo, e as mãos, de dedos compridos e unhas espessas, agarravam as rédeas de cipó com uma firmeza que parecia não conhecer cansaço. A cabeça raspada exibia cicatrizes antigas sob as sikras vermelhas, marcas que um dia deviam ter sido feridas profundas e que ninguém, além de um karnakã, sobreviveria a se autoinfligir. Os dentes, limados em pontas, apareciam sempre que o homem abria a boca para atiçar a montaria, e o espeto que lhe atravessava o septo balançava a cada solavanco. Era um homem, disso Cicatriz não duvidava, mas um homem que parecia ter moldado o próprio corpo para se tornar tão temível quanto a fera que montava.</p>
 <p class="book-paragraph">A pele da fera era uma armadura de escamas ásperas, decorada com penas avermelhadas sob os braços, acima da cabeça e ao longo do dorso. Encharcadas, elas se colavam às escamas e gotejavam a cada passada. Os braços eram curtos e terminavam em três garras, feitas para agarrar e reter a presa. A verdadeira vantagem do Garra-Veloz, contudo, estava nas pernas: grossas, musculosas e armadas de garras muito mais poderosas que as dianteiras, elas venciam a distância com uma rapidez que nenhum caçador de Kandrak poderia igualar. Aquela boca, aquelas garras e aquela velocidade faziam do predador um inimigo temível.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/garra-veloz.webp" alt="Garra-Veloz de mandíbulas abertas.">
 <p class="book-paragraph">Rakaro dissera certa vez que os Garra-Velozes só atacavam em bando, mas Cicatriz avistara apenas aquele. A companhia da fera resumia-se ao menino amarrado e ao karnakã. O homem esguio, tingido de branco e coberto de sikras vermelhas que nem a chuva parecia capaz de apagar, mantinha-se debruçado sobre o pescoço do animal, compenetrado em atiçá-lo para que corresse ainda mais depressa e os levasse para cada vez mais longe de Kandrak.</p>
 <p class="book-paragraph">Cicatriz mal conseguia enxergar o que havia à frente. A névoa e a chuva formavam uma cortina cinzenta que engolia as árvores a poucos passos de distância. Troncos surgiam como vultos e desapareciam antes que o menino pudesse compreendê-los. Ainda assim, a criatura parecia saber exatamente aonde ia. Pisava com segurança sobre raízes traiçoeiras, saltava poças e desviava de galhos caídos como se enxergasse a floresta por dentro, de um modo que nenhum caçador humano jamais conseguiria.</p>
 <p class="book-paragraph">Raios ribombavam acima das copas, e a cada estrondo o coração do menino disparava. Até os clarões chegavam embaçados, dissolvidos pela névoa, e transformavam a mata em um lampejo pálido e sem forma. Cicatriz temeu que, acima de todas aquelas nuvens, a luz azul estivesse no céu, pois isso significaria o regresso dos Ocultos. Sabia que aquilo não devia ser possível — Ulnara só retornaria dentro de quase um ciclo —, mas nada naquela noite parecia obedecer ao que era sabido.</p>
@@ -1882,6 +1794,7 @@
 <p class="book-paragraph">Vinha do interior da pirâmide, o que era apropriado, pois lugares escuros como aquele poderiam muito bem abrigar os raros beija-flores de fogo. Aquelas aves gostavam de se manter radiantes na escuridão e só deixavam suas cavernas quando precisavam recarregar em seus pequenos corpos a luz solar de Tainú.</p>
 <p class="book-paragraph">A ave era uma luz dourada em meio àquele dia escuro e cinzento, um ponto de esperança na mente de Cicatriz, que a viu se aproximar e pousar em uma de suas pernas.</p>
 <p class="book-paragraph">O beija-flor de fogo era o símbolo do nahual de Jacira, ele sabia. Por isso se sentiu melhor com a presença da ave, que o inspecionava minuciosamente, inclinando a cabeça de um lado para o outro. As asas quase invisíveis de tão rápidas, o bico longo e dourado e as penas rubras que pareciam guardar brasas vivas lançavam sobre o menino uma claridade quente, capaz de afastar, ainda que por instantes, o frio do salão.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/beija-flor.webp" alt="Beija-flor de fogo.">
 <p class="book-paragraph">Com o bico comprido, a pequena ave começou a rasgar o cipó que se apertava contra o corpo do menino, e, com uma facilidade tremenda, as fibras começaram a se partir. Então ele começou a sentir a verdadeira esperança.</p>
 <p class="book-paragraph">Precisa e veloz, a ave brilhante o libertou em pouco tempo. Depois o encarou por uma última vez e recuou de novo para a escuridão.</p>
 <p class="book-paragraph dialogue">— Obrigado — disse o menino, sem entender direito por que a ave o ajudara. Teria Jacira interferido de alguma forma? Precisaria continuar vivo para descobrir, mas, para isso, tinha de sair dali o quanto antes. Assim que sua voz ecoou pela pirâmide, o corpo do karnakã se moveu em um espasmo seco.</p>
@@ -1904,6 +1817,7 @@
 <p class="book-paragraph">A água era morna e tinha o cheiro de folhas apodrecidas. Nuvens de insetos zumbiam sobre a superfície, e, sob cada passo, a lama cedia com um estalo pegajoso, como se quisesse retê-lo. Os troncos cinzentos se inclinavam sobre a água, cobertos por musgo e por trepadeiras que pendiam até tocar a superfície.</p>
 <p class="book-paragraph">O som do Garra-Veloz aumentou, e o garoto parecia sentir as pegadas da criatura se aproximando cada vez mais. Eles não terão coragem de entrar aqui, confiou. Preciso ir mais para dentro do pântano.</p>
 <p class="book-paragraph">À medida que avançava, o nível da água subia aos poucos. A chuva continuava intensa, mas já não era tão feroz quanto antes. Os raios, agora distantes, riscavam o horizonte, e as árvores balançavam com menos violência. As arakunas, todavia, podiam ser vistas coladas aos troncos retorcidos e pegajosos. Aquelas plantas carnívoras pareciam aranhas com pernas de cipó, e o resto do corpo tinha a forma de uma flor negra.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/arakuna.webp" alt="Criatura de cipós com uma flor negra.">
 <p class="book-paragraph">A primeira arakuna que se lançou contra ele foi barrada pela ponta da lança que o garoto portava. Sem emitir um único grito, a planta foi trespassada e aparentou morrer, sendo deixada para afundar na água ainda rasa. A segunda estava enroscada em uma árvore pálida, mas se desgrudou e saltou em sua direção em um movimento mortal. Cicatriz conseguiu prevê-la e a empalou da mesma maneira que a anterior.</p>
 <p class="book-paragraph">A criança, que desejava se tornar adulta, mantinha-se atenta.</p>
 <p class="book-paragraph">Arakunas deveriam ser suficientes para se ganhar um nome e um nahual, pensou. São piores que muitos animais.</p>
@@ -1971,10 +1885,19 @@
 <p class="book-paragraph dialogue">— Liberte a ave — repetiu Cicatriz.</p>
 <p class="book-paragraph">Aquele chamado de Dom Casimir Lannes acenou para o homem que segurava a gaiola. Ele abriu a portinha da pequena prisão de imediato, permitindo que a ave-fantasma voasse.</p>
 <p class="book-paragraph">O menino, por sua vez, tinha a flecha armada, e sua mira parecia mais afiada do que nunca. Só precisou de um único disparo, e a ave, que voava em direção à liberdade, desabou ruidosamente contra o chão.</p>
-<h2 class="chapter-title">X</h2>
-<p class="book-paragraph">Os espíritos da tempestade estavam revoltosos. Eram os filhos de Mabloua, que há muito tempo haviam lutado ao lado da mãe no Kaekamora, a guerra definitiva travada para banir os invasores do mundo terreno.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-x" aria-labelledby="titulo-capitulo-x" style="--accent: #30387c">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-x.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-x">Capítulo X</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Os espíritos da</span> tempestade estavam revoltosos. Eram os filhos de Mabloua, que há muito tempo haviam lutado ao lado da mãe no Kaekamora, a guerra definitiva travada para banir os invasores do mundo terreno.</p>
 <p class="book-paragraph">Naquele tempo, quando o mundo ainda era jovem, Mabloua e seus filhos, assim como os demais espíritos elementares, eram seres encarnados. Tinham “casca”, tal como os humanos, e eram criaturas pensantes e formidáveis. Eânure, a Mãe Verde, era vista sempre montada em sua tartaruga colossal. Mabloua, por sua vez, era vista acompanhada de sua arraia tempestuosa, que deslizava entre as nuvens como se elas fossem águas. Junto dos demais deuses, elas auxiliavam, abençoavam e protegiam os povos e os animais.</p>
 <p class="book-paragraph">Nove eram os Deuses Primordiais que caminhavam sobre a terra naqueles tempos. Um deles, porém, traiu a própria natureza divina. Voltou-se contra Eânure quando os invasores vieram de além-mundo, e passou a lutar ao lado deles contra os próprios irmãos.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/pedras.webp" alt="Pedras com símbolos luminosos.">
 <p class="book-paragraph">No Kaekamora, contudo, foi necessário um sacrifício que deu fim a todos os deuses encarnados. Eles se tornaram espíritos capazes de influenciar o mundo terreno, mas já não pertenciam a este plano de estrelas.</p>
 <p class="book-paragraph">Foi necessária a força dos oito Deuses Primordiais que permaneceram fiéis para dar fim aos invasores. Sob a ordem da Mãe Verde, eles invocaram a Grande Inundação a fim de obrigar os inimigos a recuar até a armadilha que Rokonui, o Guardião do Céu, havia preparado.</p>
 <p class="book-paragraph">A vitória também foi um sacrifício. Eânure e os demais deuses morreram junto de seus filhos e da maioria de seus súditos. Foram quarenta dias de tremores e tempestades, até que a onda final varreu tudo. Não fosse o deus Aranu, que ergueu uma vasta porção de terra em direção ao céu para proteger seus escolhidos da Grande Inundação, todos os seres do mundo teriam se extinguido.</p>
@@ -2111,8 +2034,16 @@
 <p class="book-paragraph dialogue">— Ajude-o — disse a voz de Eruvar em sua mente.</p>
 <p class="book-paragraph dialogue">— Sim — piou ela, em resposta.</p>
 <p class="book-paragraph">Pousou, enfim, sobre uma das pernas do menino, irradiando sua luz, e pôs-se a ajudá-lo.</p>
-<h2 class="chapter-title">XI</h2>
-<p class="book-paragraph">A criança era boa de mira, ele observou. Havia acertado o urutau, a quem o menino nomeou de ave-fantasma, com uma só flechada. Recolhera então o animal morto, levando-o consigo enquanto os guiava. Pensou em perguntar o que aquele menino faria com a ave, mas depois concluiu que havia perguntas mais importantes a se fazer. A criança parecia arisca, por isso devia ter cuidado também.</p>
+                </div>
+            </section>
+
+            <section id="capitulo-xi" aria-labelledby="titulo-capitulo-xi" style="--accent: #155a5c">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-xi.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-xi">Capítulo XI</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">A criança era</span> boa de mira, ele observou. Havia acertado o urutau, a quem o menino nomeou de ave-fantasma, com uma só flechada. Recolhera então o animal morto, levando-o consigo enquanto os guiava. Pensou em perguntar o que aquele menino faria com a ave, mas depois concluiu que havia perguntas mais importantes a se fazer. A criança parecia arisca, por isso devia ter cuidado também.</p>
 <p class="book-paragraph dialogue">— Sua aldeia é muito longe daqui? — Dom Casimir Lannes perguntou na língua una, o idioma falado pela maior parte dos povos do Poente.</p>
 <p class="book-paragraph dialogue">— Não. Estamos chegando. — O menino parecia exausto e abatido. Casimir não o julgava por isso, afinal havia escapado por pouco da morte.</p>
 <p class="book-paragraph">Não fosse a chegada deles naquela área, o menino provavelmente estaria morto a essa altura. O homem que tentara matar o menino fazia parte do mesmo grupo que caíra sobre os homens da Coroa. Ao analisá-lo de perto, Casimir percebeu que o homem morto era, acima de tudo, intrigante. Tingia a pele de branco leitoso, tinha a cabeça grande e assim como Casimir não tinha cabelos. As similaridades, contudo, terminaram no raspar da cabeça, afinal o resto do corpo do morto era desprovido de pelos, como se o indivíduo se depilasse com frequência. Foi a criança que lhes dissera que o homem morto era um “karnakã”, um termo completamente novo para Casimir.</p>
@@ -2122,6 +2053,7 @@
 <p class="book-paragraph">Seu corpo ansiava por encontrar uma cama quente, com uma lareira acesa e servir-se de um bom vinho, porém esses desejos pareciam quase que inalcançáveis desde que pisara nas terras do Poente. Não fazia nem duas semanas que haviam atracado pela primeira vez no que chamaram de Novo Mundo, e muitas desgraças já haviam lhes acontecido. Casimir viu a tripulação do Nova Esperança esfarelar como porcos indo ao abate.</p>
 <p class="book-paragraph">A princípio, a visão do novo continente trouxe a sensação de que eles haviam chegado ao paraíso, porém logo que atracaram toparam com um povo que agora sabia ser chamado de karnakãs, graças ao menino que os guiava. Os karnakãs os pegaram desprevenidos, Casimir se recordava. Com seus arcos, flechas e zarabatanas, eles eram incrivelmente precisos e acertaram muitos tripulantes do Nova Esperança, levando-os à morte.</p>
 <p class="book-paragraph">Não havia como voltar aos barcos que poderiam levar ao navio, pois as flechas vinham do interior da floresta com força mortal e não lhes permitiam redirecionar os barcos na água. Para não ser alvejado, os homens a serviço da Coroa Imperial tiveram de se dispersar, com uns correndo para a esquerda e outros para a direita da praia.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/navio.webp" alt="Navio a vela ao pôr do sol.">
 <p class="book-paragraph">Casimir tomou o rumo da esquerda, que ia ainda mais para o sul. Ainda mais distante da Cidade Prometida. Ele foi seguido por Zistran, seu fiel escudeiro, e também pelos camaradas Loris e Romeu, que tinham grande habilidade com as escritas e as canções, porém eram terríveis com a espada e com armas de fogo. Alguns nativos os seguiram, mas, milagrosamente, deixaram-nos em paz depois de algum tempo.</p>
 <p class="book-paragraph">Por Madak Thaur no céu… Queria muito que meus companheiros fossem luminomantes ao invés de bardos e escrivães. Talvez se assim fosse eles estariam em uma situação melhor e não seriam guiados por uma criança no meio de uma mata úmida.</p>
 <p class="book-paragraph">Zistran era sua esperança mais viva naquele cenário hostil. Como escudeiro, o rapaz era eficiente. Sabia manejar uma pederneira e também conhecia o uso das lâminas em combate, fossem elas curtas ou longas. Não era um exímio lutador, porém estava em evolução e todas as noites, sob o calor de uma fogueira, Casimir gostava de lembrar ao rapaz que, se escapassem daquele lugar, faria de Zistran um aprendiz de luminomante.</p>
@@ -2212,7 +2144,15 @@
 <p class="book-paragraph">Como que em estado de transe, o kacik, assim como os demais nativos, parecia enfeitiçado com aquela melodia e, quando Romeu por fim parou de tocar, pareceram despertar do transe.</p>
 <p class="book-paragraph">Houve silêncio. Algo havia mudado no olhar do kacik: já não exalava tensão ou desconforto, embora seu semblante continuasse sério.</p>
 <p class="book-paragraph dialogue">— Podemos ensiná-los — disse Casimir, quebrando o silêncio. Percebeu que o cenário havia mudado e sentiu a esperança crescer dentro de si.</p>
-<h2 class="chapter-title">XII</h2>
+                </div>
+            </section>
+
+            <section id="capitulo-xii" aria-labelledby="titulo-capitulo-xii" style="--accent: #0b6249">
+                <div class="illustration">
+                    <img src="assets/livro/capitulo-xii.webp" loading="lazy" alt="">
+                    <h2 id="titulo-capitulo-xii">Capítulo XII</h2>
+                </div>
+                <div class="prose">
 <p class="book-paragraph dialogue">— Temos que nos apressar. — A voz de Eruvar denotava urgência. — Eles já devem ter chegado.</p>
 <p class="book-paragraph">Tanto ele quanto ela estavam ensopados da cabeça aos pés, mas Jacira não sentia frio. Uma energia extrema parecia brotar de seu corpo, deixando-a agitada. A volta de Eruvar, o salvamento de seu irmão e a compreensão quanto ao poder que a saruama poderia lhe dar eram coisas que faziam seu corpo vibrar.</p>
 <p class="book-paragraph dialogue">— Como pode ter tanta certeza? — Seu questionamento era legítimo. Mesmo que, em transe, tivesse ajudado seu irmão ainda sem nome, ela não teria como dizer se ele havia de fato escapado, afinal, o meio-irmão havia sido capturado por um karnakã.</p>
@@ -2244,8 +2184,17 @@
 <p class="book-paragraph dialogue">— O nome dele deve ser Rudân! — disse Eruvar com absoluta certeza. Um piado agudo veio do céu.</p>
 <p class="book-paragraph">Nesse instante, Pacurun, a grande harpia albina de Eruvar, sobrevoou a todos, batendo as asas e voando em círculos sobre Kandrak.</p>
 <p class="book-paragraph">A ave então desceu até o ombro de Eruvar. Sua coroa de penas alvas combinava com o cocar igualmente branco do sábio nairú. A ave também encarou Jainur, com o olhar franzido característico das harpias, e abriu as asas, soltando um piado forte quando Eruvar anunciou, para que todos ouvissem: — Rudân, Filho de Névoa!</p>
-<h2 class="chapter-title">Interlúdio</h2>
-<p class="book-paragraph">Suas mãos sujas e pequenas tremiam, pois sabia o que o destino lhe guardava. Seu pai lhe dissera para não ter medo, mas aquela sensação era inevitável. Estava coberto com diversas peles de animais para se aquecer do frio, mas o corpo permanecia trêmulo devido ao receio do desconhecido.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/ave-branca.webp" alt="Cabeça de uma grande ave branca.">
+                </div>
+            </section>
+
+            <section id="interludio" aria-labelledby="titulo-interludio" style="--accent: #244a7c">
+                <div class="illustration">
+                    <img src="assets/livro/interludio.webp" loading="lazy" alt="">
+                    <h2 id="titulo-interludio">Interlúdio</h2>
+                </div>
+                <div class="prose">
+<p class="book-paragraph"><span class="opening">Suas mãos sujas</span> e pequenas tremiam, pois sabia o que o destino lhe guardava. Seu pai lhe dissera para não ter medo, mas aquela sensação era inevitável. Estava coberto com diversas peles de animais para se aquecer do frio, mas o corpo permanecia trêmulo devido ao receio do desconhecido.</p>
 <p class="book-paragraph">Dentro da cabana, iluminada por um lampião, havia uma cesta com oferendas concedidas a ele. Reparou que havia incensos, pulseiras, braceletes, colares e anéis dentro da cesta e sabia que aqueles objetos eram itens considerados valiosos para seus antigos donos, por mais que o objeto em si pudesse ser uma velharia.</p>
 <p class="book-paragraph">Eles depositam sua fé em mim, pensou a criança enclausurada. Se pudesse, ele sairia correndo e nunca mais seria encontrado, porém ouvia a conversa dos homens do lado de fora da cabana, onde a neve caía. Tais homens, próximos à entrada da cabana, eram os responsáveis por garantir que a criança não fugisse. A criança os conhecia, afinal. Eram homens de seu pai e eles se manteriam postados do lado de fora até que Faendal retornasse.</p>
 <p class="book-paragraph dialogue">─ Você sabe quanto tempo mais teremos de ficar aqui, Wiglaf? Estou congelando até os ossos! Essa desgraça de fogo não me aquece!</p>
@@ -2256,6 +2205,7 @@
 <p class="book-paragraph">Se sua mãe estivesse ali nada daquilo estaria acontecendo, pois ela o protegeria. As lembranças dela ainda eram muito vivas em sua mente e confiava que jamais esqueceria do rosto dela, embora lembrar-se dela fizesse seu coração doer. Diferente de seu pai, sua mãe era bondosa e sempre procurou uma vida tranquila, enquanto Faendal sempre quis conquistar tudo com batalhas e mortes.</p>
 <p class="book-paragraph">Uma lágrima escorreu pela face da criança, que fungou. Lembrar-se da mãe era doloroso demais, mas ele jamais a esqueceria. Nenhum daqueles itens contidos na cesta era valioso para ele, mas o objeto que usava em volta do pescoço era a maior relíquia que poderia possuir.</p>
 <p class="book-paragraph">O colar de penas, oculto em meio às peles de animais que o aqueciam, era de sua mãe. Era um colar peculiar e não característico do povo da neve, pois ela não era nativa da Floresta Invernal, mas sim de um lugar longínquo, além do mar salgado, conhecido como Poente. Ela havia sido capturada como escrava pelos valenthianos sob a bandeira do Fênix Vermelha, mas ainda como cativa ela foi novamente sequestrada, desta vez por captores considerados bárbaros da Floresta Invernal, que toparam com os antigos sequestradores dela.</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/penas.webp" alt="Colar de penas.">
 <p class="book-paragraph">Sua mãe, transformada em escrava pelos valenthianos e, depois, pelo povo da Floresta Invernal, passou a servir no Clã Wulfbell, sob as ordens de Faendal, o líder do clã. Ela contara que Faendal não demorou a notá-la entre os escravos e a tirá-la da vida de servidão. Faendal sempre foi um poderoso líder, que passou a amá-la apesar de sua brutalidade com aqueles considerados seus inimigos.</p>
 <p class="book-paragraph">A criança se recordava dos tempos em que seus pais eram felizes juntos. Irina também assumiu o nome Wulfbell com a permissão de Faendal, tornando-se assim conhecida como Irina Wulfbell, a quem todos passaram a respeitar.</p>
 <p class="book-paragraph">O colar de penas que a criança usava era a última recordação que tinha de Irina, por isso ele jamais deixaria de possuir aquele colar. Gostava de senti-lo em seu corpo, pois pensava que era uma parte de sua mãe que sempre estaria com ele.</p>
@@ -2313,6 +2263,7 @@
 <p class="book-paragraph">Para sua surpresa, o som saiu forte e estrondoso, como o rugido de um mamute. O som fez os pelos do corpo de Leonar se eriçarem. Parecia que, conforme soprava, parte de sua alma se esvaía de seu corpo através de sua boca, passando para o berrante.</p>
 <p class="book-paragraph">Quando se cansou e já não conseguiu continuar soprando, seu esforço cessou, mas o som ainda se prolongou por alguns instantes, ecoando pela Floresta Invernal, chegando sabe-se lá até onde.</p>
 <p class="book-paragraph">Em resposta ao sopro do berrante, uivos passaram a ecoar pela floresta. Uivos vinham do leste, do oeste, do norte e do sul. Uivos vindos de todas as direções. Eram uivos de lobos. Os Wulfbell gostavam de se assemelhar àqueles animais e na guerra muitos homens fingiam uivar para amedrontar seus inimigos, porém os sons que ouvia não eram uivos de humanos que se intitulavam lobos, mas de animais da floresta. Algo estava acontecendo…</p>
+<img class="scene" loading="lazy" width="840" height="504" src="assets/livro/cenas/lobo.webp" alt="Lobo na neve sob a lua cheia.">
 <p class="book-paragraph">Os homens do lado de fora do círculo ficaram inquietos. Leonar pôde escutar Wiglaf praguejando. Apesar de tensos, eles não ousaram entrar no círculo de fogo. Somente Faendal e Leonar deveriam permanecer ali dentro. Leonar olhou os arredores enquanto escutava os uivos cada vez mais próximos, até que, em meio à escuridão, viu uma figura se aproximando… Ela vinha do leste, entre as grandes árvores. Andava de maneira vagarosa, com a ajuda de um cajado que lhe servia de bengala.</p>
 <p class="book-paragraph">A figura era corcunda e, ao se aproximar o suficiente para ser iluminada pelas velas, ela se mostrou como um ser encapuzado, maltrapilho, que calçava sandálias desgastadas em meio à neve. As unhas dos pés eram grandes, quebradas e amarelas, assim como as das mãos; uma delas se apoiava firmemente no cajado retorcido.</p>
 <p class="book-paragraph">Ela veio caminhando e se aproximando, enquanto seu cheiro fétido inundava as narinas de Leonar. Finalmente, ela parou a quase um metro deles. Pai e filho a encararam com curiosidade. Ela então retirou o capuz, revelando uma velha extremamente enrugada e sinistra. Uma faixa amarelada de sujeira cobria-lhe os olhos.</p>
@@ -2338,85 +2289,15 @@
 <p class="book-paragraph dialogue">─ Mãe! ─ Ele berrou ao vento. ─ Mãe! Me proteja!</p>
 <p class="book-paragraph">Um lobo montanhês então apareceu na sua frente. Tão grande quanto um urso da neve. Seus olhos amarelos foram a última coisa que Leonar viu antes de cair. Ele foi derrubado pela fera facilmente e caiu com as costas contra o chão. Não teve muito tempo para pensar. Fechou os olhos em meio a aflição, pois sabia o desfecho daquela perseguição.</p>
 <p class="book-paragraph">Encolhido em meio à neve, ele esperou apavorado. Sentiu a primeira mordida, então outra e outra, e por fim abraçou o seu destino final.</p>
-<h3 class="chapter-title">Olhos de Sombra</h3>
-<div class="ornament">◆</div>
+<h3>Olhos de Sombra</h3>
+<div class="ornament" aria-hidden="true">◆</div>
 <p class="book-paragraph">O demônio nunca aparece com chifres e fumaça. Ele vem na hora exata, quando você já não tem medo de negociar com a escuridão.</p>
                 </div>
-            </div>
+            </section>
+            <a class="back-top" href="#prologo">Voltar ao início ↑</a>
         </article>
-
     </main>
 
-    <footer class="relative z-20 border-t border-fantasy-red/20 bg-black/80 backdrop-blur-sm py-6 text-center mt-auto">
-        <p class="font-title text-fantasy-muted text-xs sm:text-sm tracking-widest opacity-60">
-            &copy; <span id="year"></span> Em Nome do Fogo — Lucas M. Alves
-        </p>
-    </footer>
-
-    <script>
-        // --- Tamanho da fonte ---
-        const bookScroll = document.getElementById('bookScroll');
-        const FONT_KEY = 'endf-book-font-size';
-
-        try {
-            const saved = parseFloat(localStorage.getItem(FONT_KEY));
-            if (saved) bookScroll.style.fontSize = saved + 'px';
-        } catch (e) { /* armazenamento indisponível: segue com o tamanho padrão */ }
-
-        document.querySelectorAll('[data-font]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const current = parseFloat(getComputedStyle(bookScroll).fontSize);
-                const next = Math.max(14, Math.min(28, current + Number(btn.dataset.font)));
-                bookScroll.style.fontSize = next + 'px';
-                try { localStorage.setItem(FONT_KEY, next); } catch (e) {}
-            });
-        });
-
-        // --- Menu Mobile ---
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileNav = document.getElementById('mobile-nav');
-
-        menuBtn.addEventListener('click', () => {
-            const isOpen = mobileNav.classList.toggle('hidden') === false;
-            mobileNav.classList.toggle('flex', isOpen);
-            menuBtn.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        // --- Sistema de Partículas (Fagulhas) ---
-        const particlesContainer = document.getElementById('particles');
-        
-        function createEmbers() {
-            const numEmbers = 40; 
-            
-            for (let i = 0; i < numEmbers; i++) {
-                let ember = document.createElement('div');
-                ember.className = 'ember';
-                
-                let size = Math.random() * 3 + 1; 
-                let left = Math.random() * 100; 
-                let duration = Math.random() * 10 + 5; 
-                let delay = Math.random() * 8; 
-                
-                ember.style.width = `${size}px`;
-                ember.style.height = `${size}px`;
-                ember.style.left = `${left}%`;
-                ember.style.animationDuration = `${duration}s`;
-                ember.style.animationDelay = `${delay}s`;
-                
-                if (Math.random() > 0.6) {
-                    ember.style.backgroundColor = '#cba135';
-                    ember.style.boxShadow = '0 0 8px #cba135, 0 0 15px #ff6600';
-                }
-                
-                particlesContainer.appendChild(ember);
-            }
-        }
-
-        // --- Inicialização ---
-        window.onload = function() {
-            createEmbers();
-            document.getElementById('year').textContent = new Date().getFullYear();
-        };
-    </script>
+    <footer>&copy; <span id="year"></span> Em Nome do Fogo — Lucas M. Alves</footer>
 </body>
 </html>
